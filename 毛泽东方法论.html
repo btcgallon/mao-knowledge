@@ -318,7 +318,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fileProtocol = location.protocol === "file:";
-const PROXY = fileProtocol ? "" : location.origin;   // 走本机服务打开时可借用服务端的 Key
+const HOSTED = /\.github\.io$/i.test(location.hostname);   // 公网静态托管：没有本机 /api/proxy
+const PROXY = (fileProtocol || HOSTED) ? "" : location.origin;   // 走本机服务打开时可借用服务端的 Key
 const isSafari = /^((?!chrome|chromium|edg\/|android).)*safari/i.test(navigator.userAgent || "");
 
 /* ================= 服务商 ================= */
@@ -397,7 +398,7 @@ function loadCfg() {
   } catch { }
   // 用服务打开时默认借用服务器上的 Key（零配置）；本地文件打开时默认直连
   // 头一次打开默认落在免费那家，别人拿到文件不用先充钱
-  const dft = { provider: fresh ? "zhipu" : "deepseek", model: "", base: "", proxy: location.protocol !== "file:", remember: true };
+  const dft = { provider: fresh ? "zhipu" : "deepseek", model: "", base: "", proxy: location.protocol !== "file:" && !!PROXY, remember: true };
   const cfg = Object.assign(dft, c);
   return cfg;
 }
