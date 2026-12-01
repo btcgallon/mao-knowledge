@@ -4,6 +4,8 @@
 
 一个 4.2MB 的单文件 HTML，双击就能用；不依赖服务器、不上传数据。
 
+**📱 在线版：<https://btcgallon.github.io/mao-knowledge/>**（手机浏览器直接打开，根目录 `index.html` 会跳到主页面；Key 存在手机浏览器本地）。
+
 ![首页](docs/home.png)
 
 ## 里面有什么
